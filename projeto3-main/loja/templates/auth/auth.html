@@ -7,6 +7,12 @@
   <form class="col-md-4 col-lg-4 offset-md-4 offset-lg-4" method="POST">
     <h3 class="text-center">{{ title }}</h3>
 
+    {% for notification in messages %}
+      <div class="alert alert-{% if notification.tags == 'error' %}danger{% else %}{{ notification.tags|default:'info' }}{% endif %}">
+        {{ notification }}
+      </div>
+    {% endfor %}
+
     {% if message is not None %}
       <div class="alert alert-{{ message.type }}">
         {{ message.text }}

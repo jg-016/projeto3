@@ -20,7 +20,13 @@ from .FabricanteView import (
 	edit_fabricante_view,
 	delete_fabricante_view,
 )
-from .AuthView import login_view, register_view, logout_view
+from .AuthView import (
+	change_password,
+	login_view,
+	password_change_view,
+	register_view,
+	logout_view,
+)
 from .CarrinhoView import (
 	create_carrinhoitem_view,
 	list_carrinho_view,
@@ -52,6 +58,8 @@ __all__ = [
 	'login_view',
 	'register_view',
 	'logout_view',
+	'change_password',
+	'password_change_view',
 	'create_carrinhoitem_view',
 	'list_carrinho_view',
 	'confirmar_carrinho_view',

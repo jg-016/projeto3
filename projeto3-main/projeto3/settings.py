@@ -8,6 +8,7 @@ SECRET_KEY = 'replace-this-in-prod'
 DEBUG = True
 
 ALLOWED_HOSTS = []
+CSRF_TRUSTED_ORIGINS = ['https://localhost:8000']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
