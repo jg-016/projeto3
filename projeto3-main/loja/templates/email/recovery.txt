@@ -1,0 +1,8 @@
+Olá, {{ user.username }}.
+
+Recebemos uma solicitação para redefinir a senha da sua conta.
+Acesse o link abaixo para escolher uma nova senha:
+
+{{ reset_url }}
+
+Se você não solicitou esta alteração, ignore esta mensagem.

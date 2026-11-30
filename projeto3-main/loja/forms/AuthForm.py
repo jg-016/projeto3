@@ -16,6 +16,17 @@ class LoginForm(forms.Form):
     )
 
 
+class RecoveryForm(forms.Form):
+    email = forms.EmailField(
+        label='E-mail',
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'autocomplete': 'email',
+        }),
+    )
+
+
 class RegisterForm(forms.Form):
     username = forms.CharField(
         required=True,

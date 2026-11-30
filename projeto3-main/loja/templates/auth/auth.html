@@ -37,6 +37,12 @@
       {{ link_text }}
     </a>
 
+    {% if recovery_url %}
+      <a href="{{ recovery_url }}" style="display: block; text-align: center; margin-bottom: 20px;">
+        Esqueci minha senha
+      </a>
+    {% endif %}
+
     <button type="submit" class="btn btn-primary">{{ button_text }}</button>
   </form>
 </div>

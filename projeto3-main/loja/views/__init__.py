@@ -24,6 +24,7 @@ from .AuthView import (
 	change_password,
 	login_view,
 	password_change_view,
+	recovery_view,
 	register_view,
 	logout_view,
 )
@@ -60,6 +61,7 @@ __all__ = [
 	'logout_view',
 	'change_password',
 	'password_change_view',
+	'recovery_view',
 	'create_carrinhoitem_view',
 	'list_carrinho_view',
 	'confirmar_carrinho_view',
