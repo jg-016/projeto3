@@ -49,14 +49,17 @@ class AuthenticatedPasswordChangeViewTests(TestCase):
             f'{reverse("login")}?next={self.url}',
         )
 
-    @override_settings(ALLOWED_HOSTS=['localhost'])
-    def test_password_change_form_token_passes_csrf_checks(self):
+    @override_settings(
+        ALLOWED_HOSTS=['shop-8000.app.github.dev'],
+        CSRF_TRUSTED_ORIGINS=['https://shop-8000.app.github.dev'],
+    )
+    def test_password_change_form_token_passes_csrf_checks_for_forwarded_host(self):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.user)
         response = client.get(
             self.url,
             secure=True,
-            HTTP_HOST='localhost:8000',
+            HTTP_HOST='shop-8000.app.github.dev',
         )
         self.assertEqual(response.status_code, 200)
 
@@ -74,8 +77,8 @@ class AuthenticatedPasswordChangeViewTests(TestCase):
                 'new_password2': 'new-password',
             },
             secure=True,
-            HTTP_HOST='localhost:8000',
-            HTTP_ORIGIN='https://localhost:8000',
+            HTTP_HOST='shop-8000.app.github.dev',
+            HTTP_ORIGIN='https://shop-8000.app.github.dev',
         )
 
         self.assertEqual(response.status_code, 302)

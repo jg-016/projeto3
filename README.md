@@ -37,6 +37,19 @@ para a URL pública (por exemplo, `https://seu-dominio.example`); não use
 Para testar o fluxo sem SMTP, os testes usam o backend de e-mail em memória do
 Django.
 
+Para executar por um endereço encaminhado (por exemplo, GitHub Codespaces),
+configure no `.env` o hostname exato em `ALLOWED_HOSTS` e sua origem HTTPS em
+`CSRF_TRUSTED_ORIGINS`, sem caminho nem barra final. Exemplo:
+
+```text
+ALLOWED_HOSTS=localhost,127.0.0.1,seu-app-8000.app.github.dev
+CSRF_TRUSTED_ORIGINS=https://seu-app-8000.app.github.dev
+```
+
+Separe múltiplos hosts/origens por vírgula e reinicie o servidor depois de
+alterar o `.env`. Abra e envie cada formulário usando o mesmo endereço e
+protocolo; não alterne entre `localhost`, `127.0.0.1` e o endereço encaminhado.
+
 Execute os testes a partir do diretório `projeto3-main`:
 
 ```sh
